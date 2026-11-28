@@ -50,6 +50,7 @@ function init(){
 	var gover=0; // game over when = 1
 	var score=0;
 	var trace = 1; 	// 1 for shawing the trace behind the object
+	var darktheme = 1;
 	var showscore = document.getElementById("scorenumber");
 	
 	var r= cw/160;		// initial values that change later when choosing moon or sun
@@ -66,14 +67,18 @@ function init(){
 	
 
 	function animate(){
+		var fillOpacity = 0.1;
 		if(trace == -1){						// remove the trace
-			ctx.fillStyle= "rgba(18,18,18, 1)";
-			ctx.fillRect(0,0,cw,ch);
+			fillOpacity = 1;
 		}
-		else{
-			ctx.fillStyle= "rgba(0,0,0, 0.1)";
-			ctx.fillRect(0,0,cw,ch);
+		
+		var fillColor = 255;
+		if(darktheme == -1){
+			fillColor = 25;
 		}
+
+		ctx.fillStyle= "rgba("+fillColor+","+fillColor+","+fillColor+","+fillOpacity+")";
+		ctx.fillRect(0,0,cw,ch);
 		
 		hole.render(ctx);			// render the black hole
 		
@@ -223,6 +228,18 @@ function init(){
 		}
 	});
 	
+	document.getElementById("dark-mode").addEventListener("click", function(){		// show or hide the trace
+		darktheme *= -1;
+		
+		if(darktheme==1){
+			document.getElementById("dark-mode").innerHTML = "Dark Mode";
+			ctx.clearRect(0,0,cw,ch);
+		}
+		else if(darktheme==-1){
+			document.getElementById("dark-mode").innerHTML = "Light Mode";
+		}
+	});
+
 	document.getElementById("showinst").addEventListener("click", function(){		// show instructions
 		document.getElementById("inst").style.display = "block";
 		console.log("here");
@@ -243,12 +260,3 @@ function init(){
 window.addEventListener("load", function(event){
 	init();
 });
-
-/*
-some old code !
-var trad = Math.sqrt(Math.pow(Math.abs(hole.y-circs[i].y),2) + Math.pow(Math.abs(hole.x-circs[i].x),2));
-circs[i].vy += ( ((hole.y-circs[i].y) * hole.mass /trad) + ((circs[i].mass*Math.pow(circs[i].vy,2))/trad) )/1000000;
-circs[i].vx += ( ((hole.x-circs[i].x) * hole.mass /trad) + ((circs[i].mass*Math.pow(circs[i].vx,2))/trad) )/1000000;
-
-clearInterval(animateInterval);
-*/

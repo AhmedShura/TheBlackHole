@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="description" content="The Black Hole is a game or simple universe or galaxy simulation of a black hole, stars, planets and moons applying gravitational force on each other in the space. Made using HTML5 Canvas 2D">
 <meta name="keywords" content="html5, game, web, canvas, javascript, app">
-<meta property="og:image" content="http://circularbit.com/images/theblackhole.png">
+<meta property="og:image" content="http://circularbit.com/images/tbh.png">
 
 <link rel="stylesheet" type="text/css" href="style.css">
 <script src="main.js"></script>
@@ -16,6 +16,16 @@
 
 </head>
 <body>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-62017736-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
 
 	<div id="topbar">
 		<button id="pause">pause</button>
@@ -23,6 +33,7 @@
 		<button id="planet">planet</button>
 		<button id="moon">moon</button>
 		<button id="trace">Hide Trace</button>
+		<button id="dark-mode">Dark Mode</button>
 		<p id="score">Score: <span id="scorenumber"></span></p>
 		
 		<p id="showinst">Instructions</p>
