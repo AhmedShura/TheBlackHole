@@ -7,8 +7,6 @@ All objects apply a gravitational force on each others.
 
 <h1><a href="http://circularbit.com/theblackhole/index.html">Try it online :)</a></h1>
 
-<h1><a href="https://chrome.google.com/webstore/detail/the-black-hole/kcihckgeflahohdfmejlnpeppededdgh">Chrome App</a></h1>
-
 <h1>How to Play</h1>
 
 Click anywhere on the screen to add objects.<br>

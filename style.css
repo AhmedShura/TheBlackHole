@@ -142,13 +142,23 @@ button{
 	cursor:pointer;
 }
 
-#aboutlink{
+.game-links {
 	position: absolute;
 	bottom: 10px;
 	left: 10px;
-	font-family: verdana;
-	font-size: 1.5vw;
-	color: gray;
+	display: flex;
+	gap: 6px;
+	font: 0.9375rem/1.25 Verdana, sans-serif;
+}
+
+.game-links a {
+	display: grid;
+	place-items: center;
+	min-height: 44px;
+	padding-inline: 8px;
+	border-radius: 4px;
+	background-color: whitesmoke;
+	color: #333;
 }
 
 #about{
